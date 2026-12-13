@@ -1,4 +1,4 @@
-<!doctype html>
+\<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -35,18 +35,22 @@
   }
   .brand-name { font-weight:700; letter-spacing:.02em; }
   .brand-sub { color:var(--muted); font-size:12px; margin-top:3px; }
-  .live-label { border:1px solid #476057; color:#c5d8c9; border-radius:999px; padding:8px 12px; font-size:12px; }
+  .source-label { border:1px solid #476057; color:#c5d8c9; border-radius:999px; padding:8px 12px; font-size:12px; }
   .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:23px; }
   .eyebrow { text-transform:uppercase; letter-spacing:.16em; font-size:11px; color:var(--teal); font-weight:700; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-weight:500; font-size:clamp(34px,5vw,54px); letter-spacing:-.035em; margin:7px 0 7px; }
   .hero p { color:var(--muted); margin:0; font-size:14px; }
   .month-control { display:flex; align-items:center; gap:15px; padding-bottom:2px; }
   .month-title { min-width:145px; text-align:center; font-family:Georgia,serif; font-size:22px; }
-  .arrow {
+  .arrow, .today-btn {
     border:1px solid var(--line); color:var(--text); background:var(--panel);
-    border-radius:11px; width:38px; height:38px; cursor:pointer;
+    border-radius:11px; height:38px; cursor:pointer;
   }
-  .arrow:hover { border-color:var(--teal); color:var(--teal); }
+  .arrow { width:38px; }
+  .today-btn { padding:0 14px; font-size:13px; margin-left:4px; }
+  .arrow:hover, .today-btn:hover { border-color:var(--teal); color:var(--teal); }
+  :focus-visible { outline:2px solid var(--text); outline-offset:2px; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(310px,.9fr); gap:18px; align-items:start; }
   .panel { background:linear-gradient(150deg,rgba(20,47,55,.96),rgba(13,34,41,.96)); border:1px solid var(--line); border-radius:20px; }
   .calendar-panel { padding:20px; }
@@ -55,6 +59,7 @@
   .subtle { color:var(--muted); font-size:12px; }
   .legend { display:flex; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:11px; }
   .legend span { display:flex; align-items:center; gap:6px; }
+  .legend .arr { font-size:9px; }
   .dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--teal); }
   .dot.low { background:var(--gold); }
   .dot.moon { background:#d9d4f5; }
@@ -62,20 +67,25 @@
   .weekdays { margin-bottom:7px; }
   .weekdays div { padding:7px 5px; color:var(--muted); text-align:center; text-transform:uppercase; letter-spacing:.08em; font-size:10px; }
   .day {
-    min-height:111px; border:1px solid rgba(48,79,84,.62); background:rgba(8,26,32,.48);
-    padding:8px; cursor:pointer; transition:.16s ease; position:relative;
+    appearance:none; font:inherit; color:inherit; text-align:left; display:block; width:100%; min-width:0; overflow:hidden;
+    min-height:111px; border:1px solid rgba(48,79,84,.62); border-radius:0; background:rgba(8,26,32,.48);
+    padding:8px; cursor:pointer; position:relative;
+    transition:background .16s ease, border-color .16s ease;
   }
   .day:hover { background:#193941; border-color:#628f89; z-index:1; }
-  .day.selected { outline:2px solid var(--teal); outline-offset:-2px; background:#1a3d42; }
-  .day.empty { background:rgba(8,26,32,.2); cursor:default; }
+  .day:focus-visible { z-index:2; outline-offset:-4px; }
+  .day.selected { box-shadow:inset 0 0 0 2px var(--teal); background:#1a3d42; }
+  @media (prefers-reduced-motion:reduce) { .day { transition:none; } }
+  div.day.empty { background:rgba(8,26,32,.2); cursor:default; }
+  div.day.empty { min-height:111px; border:1px solid rgba(48,79,84,.62); }
   .date-line { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
   .date-num { font-size:12px; color:#dce9e2; }
   .moon-icon { font-size:13px; line-height:1; color:#dedaf3; }
-  .tide-row { display:flex; align-items:center; gap:5px; font-size:10px; color:#bed0cc; white-space:nowrap; margin:5px 0; }
-  .tide-row .dot { width:6px; height:6px; flex:none; }
-  .tide-row .dot.low { background:var(--gold); }
-  .tide-row strong { color:#eef6ef; font-weight:600; }
-  .phase-name { color:#afafd1; font-size:9px; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ev { display:flex; align-items:baseline; gap:5px; font-size:11px; color:#bed0cc; white-space:nowrap; margin:4px 0; }
+  .ev .arr { font-size:8px; width:9px; flex:none; text-align:center; }
+  .arr.hi { color:var(--teal); } .arr.lo { color:var(--gold); }
+  .ev .tt { color:#eef6ef; font-weight:600; }
+  .phase-name { color:#afafd1; font-size:11px; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .right-col { display:grid; gap:18px; }
   .detail-panel { padding:20px; }
   .detail-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
@@ -96,7 +106,7 @@
   .chart-panel { padding:20px; }
   .chart-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   .chart-head p { margin:5px 0 0; color:var(--muted); font-size:11px; }
-  .height-chip { color:var(--teal); font-size:11px; border:1px solid #345e5a; padding:6px 9px; border-radius:999px; }
+  .height-chip { white-space:nowrap; color:var(--teal); font-size:11px; border:1px solid #345e5a; padding:6px 9px; border-radius:999px; }
   .chart-wrap { position:relative; margin-top:13px; }
   svg { width:100%; overflow:visible; display:block; }
   .chart-grid { stroke:#29464d; stroke-width:1; }
@@ -116,14 +126,20 @@
   .info-card { padding:16px 18px; background:#10272eaa; border:1px solid var(--line); border-radius:16px; }
   .info-card span { color:var(--muted); font-size:11px; }
   .info-card strong { display:block; margin-top:6px; font-size:15px; }
-  .note { margin-top:18px; color:#819894; font-size:11px; line-height:1.5; }
+  .note { margin-top:18px; color:#819894; font-size:12px; line-height:1.5; }
+  .status { margin:0 0 12px; font-size:13px; color:var(--muted); min-height:1.2em; }
+  .status.err { color:#ffd0c4; border:1px solid #7a4a40; background:rgba(242,143,121,.08); border-radius:12px; padding:10px 12px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+  .status.err button { border:1px solid #7a4a40; background:transparent; color:var(--text); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .status:empty { display:none; }
+  .tide-empty { color:var(--muted); font-size:13px; padding:8px 0; }
   @media (max-width:900px) { .layout { grid-template-columns:1fr; } .right-col { grid-template-columns:1fr 1fr; } .info-strip { grid-column:auto; } }
   @media (max-width:620px) {
-    .shell { padding:19px 13px 30px; } .topbar { margin-bottom:22px; }
+    .shell { padding:19px 13px 30px; } .topbar { margin-bottom:22px; } .calendar-panel { padding:8px; }
     .hero { align-items:flex-start; flex-direction:column; } .month-control { align-self:flex-end; }
-    .right-col { grid-template-columns:1fr; } .calendar-panel { padding:11px; }
-    .day { min-height:83px; padding:6px 4px; } .tide-row { font-size:8px; gap:3px; margin:4px 0; }
-    .phase-name { display:none; } .date-line { margin-bottom:7px; }
+    .right-col { grid-template-columns:1fr; }
+    .day, div.day.empty { min-height:83px; } .day { padding:6px 2px; }
+    .ev { font-size:11px; gap:1px; margin:3px 0; letter-spacing:-.02em; } .ev .arr { font-size:7px; width:8px; } .ev .tt, .ev .u { display:none; }
+    .phase-name { display:none; } .date-line { margin-bottom:7px; padding:0 2px; } .date-num { font-size:12px; } .moon-icon { font-size:11px; }
     .weekdays div { font-size:9px; padding:5px 1px; } .info-strip { grid-template-columns:1fr; }
     .legend { gap:8px; }
   }
@@ -134,21 +150,22 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">≈</div>
-      <div><div class="brand-name">Bay & Moon</div><div class="brand-sub">Humboldt Bay tide guide</div></div>
+      <div><div class="brand-name">Bay &amp; Moon</div><div class="brand-sub">Humboldt Bay tide guide</div></div>
     </div>
-    <div class="live-label">◉ &nbsp; Monthly view</div>
+    <div class="source-label">NOAA predictions · North Spit</div>
   </header>
 
   <section class="hero">
     <div>
       <div class="eyebrow">North Spit · Humboldt County, California</div>
-      <h1>Tides & moonlight</h1>
+      <h1>Tides &amp; moonlight</h1>
       <p>A month at a glance, shaped by the rhythm of the bay.</p>
     </div>
     <div class="month-control">
       <button class="arrow" id="prev" aria-label="Previous month">‹</button>
-      <div class="month-title" id="monthTitle"></div>
+      <div class="month-title" id="monthTitle" aria-live="polite"></div>
       <button class="arrow" id="next" aria-label="Next month">›</button>
+      <button class="today-btn" id="today">Today</button>
     </div>
   </section>
 
@@ -160,16 +177,17 @@
           <div class="subtle" style="margin-top:4px">Select a day to explore its tide curve</div>
         </div>
         <div class="legend">
-          <span><i class="dot"></i> High tide</span>
-          <span><i class="dot low"></i> Low tide</span>
+          <span><b class="arr hi" aria-hidden="true">▲</b> High tide</span>
+          <span><b class="arr lo" aria-hidden="true">▼</b> Low tide</span>
           <span><i class="dot moon"></i> Moon phase</span>
         </div>
       </div>
+      <div class="status" id="status" role="status"></div>
       <div class="weekdays">
         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
       <div class="grid" id="calendar"></div>
-      <div class="note">Tide predictions shown here are illustrative demo values. Check official predictions before heading out.</div>
+      <div class="note" id="sourceNote">Tide predictions: NOAA CO-OPS, North Spit (station 9418767). Heights are feet above mean lower low water; times are local (PST/PDT). These are astronomical predictions: wind, air pressure and storms change real water levels. Not for navigation. Moon phases are approximate.</div>
     </section>
 
     <div class="right-col">
@@ -187,7 +205,7 @@
 
       <section class="panel chart-panel">
         <div class="chart-head">
-          <div><div class="section-title">Tide height through the day</div><p>Approximate water level · feet</p></div>
+          <div><div class="section-title">Tide height through the day</div><p>Fitted between NOAA's predicted highs and lows · feet above MLLW</p></div>
           <div class="height-chip" id="rangeChip"></div>
         </div>
         <div class="chart-wrap" id="chartWrap">
@@ -201,31 +219,108 @@
     <section class="info-strip">
       <div class="info-card"><span>Next full moon</span><strong id="nextFull"></strong></div>
       <div class="info-card"><span>Next new moon</span><strong id="nextNew"></strong></div>
-      <div class="info-card"><span>Today's range</span><strong id="todayRange"></strong></div>
+      <div class="info-card"><span>Tide range, selected day</span><strong id="todayRange"></strong></div>
     </section>
   </main>
 </div>
-
 <script>
 (() => {
-  const calendar = document.getElementById("calendar");
-  const monthTitle = document.getElementById("monthTitle");
-  const selectedDateEl = document.getElementById("selectedDate");
-  const phasePill = document.getElementById("phasePill");
-  const moonLarge = document.getElementById("moonLarge");
-  const moonName = document.getElementById("moonName");
-  const moonDesc = document.getElementById("moonDesc");
-  const tideList = document.getElementById("tideList");
-  const chart = document.getElementById("chart");
-  const tooltip = document.getElementById("tooltip");
-  const chartWrap = document.getElementById("chartWrap");
-  const rangeChip = document.getElementById("rangeChip");
+  "use strict";
+  /* ---------- NOAA data source ---------- */
+  const STATION = "9418767";                       // North Spit, Humboldt Bay (harmonic reference station)
+  const API = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter";
+  const LOCAL_FILE = "tides-data.json";            // optional same-site copy, made by fetch_tides.py
+  const TIMEOUT_MS = 15000;
+
+  const $ = id => document.getElementById(id);
+  const calendar = $("calendar"), monthTitle = $("monthTitle"), selectedDateEl = $("selectedDate"), phasePill = $("phasePill");
+  const moonLarge = $("moonLarge"), moonName = $("moonName"), moonDesc = $("moonDesc"), tideList = $("tideList");
+  const chart = $("chart"), tooltip = $("tooltip"), chartWrap = $("chartWrap"), rangeChip = $("rangeChip"), statusEl = $("status");
   const phaseNames = ["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];
   const phaseIcons = ["🌑","🌒","🌓","🌔","🌕","🌖","🌗","🌘"];
-  let view = new Date(2026, 9, 1);
-  let selected = new Date(2026, 9, 14);
+  const pad = n => String(n).padStart(2, "0");
+  const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const dayAbs = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 60000;   // minutes; wall-clock, so DST needs no special case
+  const ymd = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
 
-  // Approximate lunar age for visual phase cues; replace with an astronomical source for production.
+  const now = new Date();
+  const todayDate = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+  let view = new Date(now.getFullYear(), now.getMonth(), 1);
+  let selected = todayDate();
+  let status = "loading", errorMsg = "", reqId = 0, usedFile = null;
+
+  /* ---------- tide events ---------- */
+  const store = new Map();          // abs minute + type -> event
+  const loaded = new Set();         // "YYYY-M" months fetched successfully
+  let all = [];                     // every event, sorted by time
+  let byDay = new Map();            // "YYYY-MM-DD" -> events that day
+
+  function parseEvents(preds) {
+    const out = [];
+    for (const p of preds) {
+      const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(p.t || "");
+      const height = parseFloat(p.v);
+      if (!m || !isFinite(height) || (p.type !== "H" && p.type !== "L")) continue;
+      const minutes = +m[4] * 60 + +m[5];
+      out.push({ key: `${m[1]}-${m[2]}-${m[3]}`, minutes, abs: Date.UTC(+m[1], +m[2] - 1, +m[3]) / 60000 + minutes, type: p.type === "H" ? "High" : "Low", height });
+    }
+    return out;
+  }
+  function addEvents(list) {
+    // Newer data replaces older data for the same window, so overlapping fetches can never double up a day.
+    const lo = list[0].abs, hi = list[list.length - 1].abs;
+    for (const [k, e] of store) if (e.abs >= lo && e.abs <= hi) store.delete(k);
+    for (const e of list) store.set(e.abs + e.type, e);
+    all = [...store.values()].sort((a, b) => a.abs - b.abs);
+    byDay = new Map();
+    for (const e of all) { if (!byDay.has(e.key)) byDay.set(e.key, []); byDay.get(e.key).push(e); }
+  }
+  const eventsFor = d => byDay.get(keyOf(d)) || [];
+
+  async function getJSON(url, opts) {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
+    try {
+      const r = await fetch(url, { ...opts, signal: ctl.signal });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  }
+  // The month plus one day either side, so the curve is continuous at the edges.
+  async function fetchLive(y, m) {
+    const q = new URLSearchParams({
+      product: "predictions", station: STATION, interval: "hilo", datum: "MLLW", units: "english",
+      time_zone: "lst_ldt", format: "json", application: "humboldt_tide_calendar",
+      begin_date: ymd(new Date(y, m, 0)), end_date: ymd(new Date(y, m + 1, 1)),
+    });
+    const j = await getJSON(`${API}?${q}`);
+    if (j.error) throw new Error(j.error.message || "NOAA returned an error");
+    return parseEvents(j.predictions || []);
+  }
+  let localFile = null;
+  async function fetchFile(y, m) {
+    if (!localFile) localFile = await getJSON(LOCAL_FILE, { cache: "no-cache" });
+    const list = parseEvents(localFile.predictions || []);
+    const from = dayAbs(new Date(y, m, 1)), to = dayAbs(new Date(y, m + 1, 0)) + 1439;
+    if (!list.length || list[0].abs > from + 1440 || list[list.length - 1].abs < to - 1440) throw new Error(`${LOCAL_FILE} does not cover this month`);
+    usedFile = localFile.fetched || "saved copy";
+    return list;
+  }
+  async function ensureMonth(y, m) {
+    const k = `${y}-${m}`;
+    if (loaded.has(k)) return;
+    let list, liveErr;
+    try { list = await fetchLive(y, m); }
+    catch (e) {
+      liveErr = e;
+      try { list = await fetchFile(y, m); }
+      catch (e2) { throw new Error(liveErr.name === "AbortError" ? "NOAA took too long to answer" : liveErr instanceof TypeError ? "the browser could not reach NOAA's service (offline, or the request was blocked)" : liveErr.message); }
+    }
+    if (!list.length) throw new Error("NOAA returned no predictions for this month");
+    addEvents(list);
+    loaded.add(k);
+  }
+
+  /* ---------- moon (approximate) ---------- */
   function lunarInfo(date) {
     const knownNew = Date.UTC(2000, 0, 6, 18, 14);
     const days = (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - knownNew) / 86400000;
@@ -233,136 +328,182 @@
     const index = Math.round(age / 29.530588853 * 8) % 8;
     return { age, index, name: phaseNames[index], icon: phaseIcons[index] };
   }
+  function findPhase(target) {
+    for (let offset = 0; offset < 40; offset++) {
+      const d = new Date(selected.getFullYear(), selected.getMonth(), selected.getDate() + offset);
+      if (lunarInfo(d).index === target) return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(d);
+    }
+    return "—";
+  }
+
+  /* ---------- formatting ---------- */
   function timeFromMinutes(m) {
     m = ((m % 1440) + 1440) % 1440;
     let h = Math.floor(m / 60), min = Math.round(m % 60);
     if (min === 60) { h = (h + 1) % 24; min = 0; }
-    return `${h % 12 || 12}:${String(min).padStart(2,"0")} ${h < 12 ? "AM" : "PM"}`;
+    return `${h % 12 || 12}:${pad(min)} ${h < 12 ? "AM" : "PM"}`;
   }
-  function dailyTides(date) {
-    const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-    const phase = (day * 0.517 + 0.35) * Math.PI * 2;
-    const spring = Math.cos(lunarInfo(date).age / 29.530588853 * Math.PI * 2);
-    const amp = 3.8 + 0.8 * spring;
-    const base = 3.0;
-    const events = [];
-    // Four approximate turning points, with a semidiurnal rhythm and a small daily drift.
-    for (let i = 0; i < 4; i++) {
-      const high = i % 2 === 0;
-      const minute = 190 + i * 375 + Math.sin(phase + i) * 24;
-      const height = high ? base + amp + Math.sin(phase + i * 1.4) * .25 : base - amp + Math.cos(phase + i * 1.1) * .22;
-      events.push({ type: high ? "High" : "Low", minutes: minute, height: Math.max(-1.3, Math.min(9.2,height)) });
-    }
-    return events.sort((a,b) => a.minutes - b.minutes);
-  }
-  function fmtHeight(n) { return `${n.toFixed(1)} ft`; }
-  function dateKey(d) { return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
+  const fmtHeight = n => `${n.toFixed(1)} ft`;
+  const longDate = d => new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric" }).format(d);
 
+  /* ---------- calendar ---------- */
+  const cells = new Map();   // "YYYY-MM-DD" -> button
+  function cellLabel(d, moon, evs) {
+    const tides = evs.map(e => `${e.type} tide ${timeFromMinutes(e.minutes)}, ${e.height.toFixed(1)} feet`).join("; ");
+    return `${longDate(d)}. ${moon.name}.${status === "ready" ? " " + (tides || "No tide data.") : ""}`;
+  }
   function renderCalendar() {
     const y = view.getFullYear(), m = view.getMonth();
-    monthTitle.textContent = new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric"}).format(view);
-    calendar.innerHTML = "";
-    const first = new Date(y,m,1).getDay();
-    const days = new Date(y,m+1,0).getDate();
-    for (let i=0; i<first; i++) {
-      const empty = document.createElement("div"); empty.className="day empty"; calendar.appendChild(empty);
-    }
-    for (let n=1; n<=days; n++) {
-      const d = new Date(y,m,n), events = dailyTides(d), moon = lunarInfo(d);
-      const highs = events.filter(x=>x.type==="High"), lows = events.filter(x=>x.type==="Low");
-      const cell = document.createElement("div");
-      cell.className = "day" + (dateKey(d)===dateKey(selected) ? " selected" : "");
-      cell.setAttribute("role","button"); cell.setAttribute("tabindex","0");
+    monthTitle.textContent = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric" }).format(view);
+    calendar.innerHTML = ""; cells.clear();
+    const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    const selKey = keyOf(selected);
+    const hasSelected = selected.getFullYear() === y && selected.getMonth() === m;
+    for (let i = 0; i < first; i++) { const e = document.createElement("div"); e.className = "day empty"; e.setAttribute("aria-hidden", "true"); calendar.appendChild(e); }
+    for (let n = 1; n <= days; n++) {
+      const d = new Date(y, m, n), key = keyOf(d), moon = lunarInfo(d), evs = status === "ready" ? eventsFor(d) : [];
+      const isSel = key === selKey;
+      const cell = document.createElement("button");
+      cell.type = "button"; cell.dataset.key = key; cell.dataset.day = n;
+      cell.className = "day" + (isSel ? " selected" : "");
+      cell.setAttribute("aria-pressed", String(isSel));
+      cell.setAttribute("aria-label", cellLabel(d, moon, evs));
+      cell.tabIndex = (hasSelected ? isSel : n === 1) ? 0 : -1;
       cell.innerHTML = `
-        <div class="date-line"><span class="date-num">${n}</span><span class="moon-icon" title="${moon.name}">${moon.icon}</span></div>
-        <div class="tide-row"><i class="dot"></i><strong>${timeFromMinutes(highs[0].minutes)}</strong><span>${highs[0].height.toFixed(1)}′</span></div>
-        <div class="tide-row"><i class="dot low"></i><strong>${timeFromMinutes(lows[0].minutes)}</strong><span>${lows[0].height.toFixed(1)}′</span></div>
-        <div class="phase-name">${moon.name}</div>`;
-      const choose = () => { selected = d; renderCalendar(); renderDetails(); };
-      cell.addEventListener("click",choose);
-      cell.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();choose();}});
+        <div class="date-line"><span class="date-num">${n}</span><span class="moon-icon" aria-hidden="true">${moon.icon}</span></div>
+        ${evs.map(e => `<div class="ev"><b class="arr ${e.type === "High" ? "hi" : "lo"}" aria-hidden="true">${e.type === "High" ? "▲" : "▼"}</b><span class="tt">${timeFromMinutes(e.minutes)}</span><span class="hh">${e.height.toFixed(1)}<span class="u">′</span></span></div>`).join("")}
+        <div class="phase-name" aria-hidden="true">${moon.name}</div>`;
+      cell.addEventListener("click", () => selectDay(d));
+      cells.set(key, cell);
       calendar.appendChild(cell);
     }
     const remainder = (7 - (first + days) % 7) % 7;
-    for (let i=0;i<remainder;i++) { const empty=document.createElement("div"); empty.className="day empty"; calendar.appendChild(empty); }
+    for (let i = 0; i < remainder; i++) { const e = document.createElement("div"); e.className = "day empty"; e.setAttribute("aria-hidden", "true"); calendar.appendChild(e); }
   }
-
-  function tideHeightAt(hour,date) {
-    const events = dailyTides(date);
-    const points = [{minutes:0,height:events[0].height}];
-    points.push(...events);
-    points.push({minutes:1440,height:events[0].height + .08});
-    let i=0;
-    while(i<points.length-1 && points[i+1].minutes < hour*60) i++;
-    const a=points[i], b=points[Math.min(i+1,points.length-1)];
-    const t=Math.max(0,Math.min(1,(hour*60-a.minutes)/(b.minutes-a.minutes)));
-    // Smooth interpolation between successive high and low water marks.
-    const eased=(1-Math.cos(t*Math.PI))/2;
-    return a.height+(b.height-a.height)*eased;
-  }
-
-  function renderChart(date) {
-    const W=440,H=220,L=38,R=10,T=12,B=27;
-    const min=-1,max=10, iw=W-L-R, ih=H-T-B;
-    const x=h=>L+iw*h/24, y=v=>T+ih*(max-v)/(max-min);
-    let html=`<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62cdbc" stop-opacity=".28"/><stop offset="100%" stop-color="#62cdbc" stop-opacity=".01"/></linearGradient></defs>`;
-    [0,2,4,6,8,10].forEach(v=>{html+=`<line class="chart-grid" x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}"/><text class="chart-axis" x="4" y="${y(v)+3}">${v}′</text>`;});
-    [0,6,12,18,24].forEach(h=>{html+=`<line class="chart-grid" x1="${x(h)}" y1="${T}" x2="${x(h)}" y2="${H-B}" opacity=".42"/>`;});
-    const pts=[];
-    for(let h=0;h<=24;h+=.25) pts.push([x(h),y(tideHeightAt(h,date))]);
-    const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
-    html+=`<path class="curve-fill" d="${line} L ${x(24)} ${H-B} L ${x(0)} ${H-B} Z"/><path class="curve" d="${line}"/>`;
-    dailyTides(date).forEach(ev=>{
-      const hour=ev.minutes/60;
-      html+=`<line class="chart-marker" x1="${x(hour)}" y1="${y(ev.height)}" x2="${x(hour)}" y2="${H-B}"/><circle class="curve-dot" cx="${x(hour)}" cy="${y(ev.height)}" r="4"/>`;
-    });
-    chart.innerHTML=html;
-    const values=Array.from({length:97},(_,i)=>tideHeightAt(i/4,date));
-    rangeChip.textContent=`${Math.min(...values).toFixed(1)}–${Math.max(...values).toFixed(1)} ft`;
-    chart.onmousemove=e=>{
-      const rect=chart.getBoundingClientRect();
-      const localX=(e.clientX-rect.left)/rect.width*W;
-      const hour=Math.max(0,Math.min(24,(localX-L)/iw*24));
-      const height=tideHeightAt(hour,date);
-      tooltip.innerHTML=`${timeFromMinutes(hour*60)}<br><b>${height.toFixed(2)} ft</b>`;
-      tooltip.style.display="block";
-      const wrap=chartWrap.getBoundingClientRect();
-      tooltip.style.left=`${Math.min(e.clientX-wrap.left+10,wrap.width-95)}px`;
-      tooltip.style.top=`${Math.max(0,e.clientY-wrap.top-40)}px`;
-    };
-    chart.onmouseleave=()=>tooltip.style.display="none";
-  }
-
-  function renderDetails() {
-    const moon=lunarInfo(selected), events=dailyTides(selected);
-    selectedDateEl.textContent=new Intl.DateTimeFormat("en-US",{weekday:"long",month:"long",day:"numeric"}).format(selected);
-    phasePill.textContent=`${moon.icon} ${moon.name}`;
-    moonLarge.textContent=moon.icon;
-    moonName.textContent=moon.name;
-    moonDesc.textContent=`About ${Math.round(moon.age)} days into the lunar cycle`;
-    tideList.innerHTML=events.map(ev=>`
-      <div class="tide-item">
-        <div class="tide-label"><i class="dot ${ev.type==="Low"?"low":""}"></i>${ev.type} tide</div>
-        <div class="tide-value">${timeFromMinutes(ev.minutes)} <small>${fmtHeight(ev.height)}</small></div>
-      </div>`).join("");
-    renderChart(selected);
-    const monthFull = findPhase(4), monthNew = findPhase(0);
-    document.getElementById("nextFull").textContent=monthFull;
-    document.getElementById("nextNew").textContent=monthNew;
-    const vals=events.map(e=>e.height);
-    document.getElementById("todayRange").textContent=`${Math.min(...vals).toFixed(1)}–${Math.max(...vals).toFixed(1)} ft`;
-  }
-  function findPhase(target) {
-    for(let offset=0;offset<40;offset++) {
-      const d=new Date(selected.getFullYear(),selected.getMonth(),selected.getDate()+offset);
-      if(lunarInfo(d).index===target) return new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric"}).format(d);
+  // Selecting a day updates the grid in place, so keyboard focus stays where it is.
+  function selectDay(d) {
+    selected = d;
+    for (const [key, el] of cells) {
+      const on = key === keyOf(d);
+      el.classList.toggle("selected", on); el.setAttribute("aria-pressed", String(on)); el.tabIndex = on ? 0 : -1;
     }
-    return "—";
+    renderDetails();
   }
-  document.getElementById("prev").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);selected=new Date(view.getFullYear(),view.getMonth(),1);renderCalendar();renderDetails();});
-  document.getElementById("next").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);selected=new Date(view.getFullYear(),view.getMonth(),1);renderCalendar();renderDetails();});
-  renderCalendar();
-  renderDetails();
+  calendar.addEventListener("keydown", e => {
+    const list = [...calendar.querySelectorAll("button.day")], i = list.indexOf(document.activeElement);
+    if (i < 0) return;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    let to = step !== undefined ? i + step : e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    to = Math.max(0, Math.min(list.length - 1, to));
+    list.forEach(b => b.tabIndex = -1); list[to].tabIndex = 0; list[to].focus();
+  });
+
+  /* ---------- tide curve (cosine fit between predicted turning points, the same idea NOAA's own chart uses) ---------- */
+  function heightAtAbs(t) {
+    let lo = 0, hi = all.length - 1, i = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (all[mid].abs <= t) { i = mid; lo = mid + 1; } else hi = mid - 1; }
+    if (i < 0 || i >= all.length - 1) return null;
+    const a = all[i], b = all[i + 1];
+    if (b.abs - a.abs > 14 * 60) return null;
+    const f = (t - a.abs) / (b.abs - a.abs);
+    return a.height + (b.height - a.height) * (1 - Math.cos(f * Math.PI)) / 2;
+  }
+  function monthScale() {
+    const y = view.getFullYear(), m = view.getMonth(), hs = [];
+    for (let n = 1; n <= new Date(y, m + 1, 0).getDate(); n++) for (const e of eventsFor(new Date(y, m, n))) hs.push(e.height);
+    if (!hs.length) return { min: -2, max: 9 };
+    return { min: Math.min(-1, Math.floor(Math.min(...hs)) - 1), max: Math.max(9, Math.ceil(Math.max(...hs)) + 1) };
+  }
+  function renderChart(date) {
+    const W = 440, H = 220, L = 38, R = 10, T = 12, B = 27, iw = W - L - R, ih = H - T - B;
+    const evs = eventsFor(date);
+    chart.onpointermove = chart.onpointerleave = null; tooltip.style.display = "none";
+    if (status !== "ready" || !evs.length) {
+      chart.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" class="chart-axis" style="font-size:12px">${status === "loading" ? "Loading NOAA predictions…" : "No tide data to show"}</text>`;
+      rangeChip.textContent = ""; return;
+    }
+    const { min, max } = monthScale();
+    const x = h => L + iw * h / 24, y = v => T + ih * (max - v) / (max - min);
+    let html = `<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62cdbc" stop-opacity=".28"/><stop offset="100%" stop-color="#62cdbc" stop-opacity=".01"/></linearGradient></defs>`;
+    for (let v = Math.ceil(min / 2) * 2; v <= max; v += 2) html += `<line class="chart-grid" x1="${L}" y1="${y(v)}" x2="${W - R}" y2="${y(v)}"/><text class="chart-axis" x="4" y="${y(v) + 3}">${v}′</text>`;
+    [0, 6, 12, 18, 24].forEach(h => { html += `<line class="chart-grid" x1="${x(h)}" y1="${T}" x2="${x(h)}" y2="${H - B}" opacity=".42"/>`; });
+    const start = dayAbs(date), pts = [];
+    for (let h = 0; h <= 24; h += .25) { const v = heightAtAbs(start + h * 60); if (v !== null) pts.push([x(h), y(v)]); }
+    if (pts.length > 1) {
+      const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+      html += `<path class="curve-fill" d="${line} L ${pts[pts.length - 1][0].toFixed(1)} ${H - B} L ${pts[0][0].toFixed(1)} ${H - B} Z"/><path class="curve" d="${line}"/>`;
+    }
+    evs.forEach(ev => { const hour = ev.minutes / 60; html += `<line class="chart-marker" x1="${x(hour)}" y1="${y(ev.height)}" x2="${x(hour)}" y2="${H - B}"/><circle class="curve-dot" cx="${x(hour)}" cy="${y(ev.height)}" r="4"/>`; });
+    chart.innerHTML = html;
+    const hs = evs.map(e => e.height);
+    rangeChip.textContent = `${Math.min(...hs).toFixed(1)}–${Math.max(...hs).toFixed(1)} ft`;
+    const show = e => {
+      const rect = chart.getBoundingClientRect(), localX = (e.clientX - rect.left) / rect.width * W;
+      const hour = Math.max(0, Math.min(24, (localX - L) / iw * 24)), v = heightAtAbs(start + hour * 60);
+      if (v === null) return;
+      tooltip.innerHTML = `${timeFromMinutes(hour * 60)}<br><b>≈ ${v.toFixed(1)} ft</b>`;
+      tooltip.style.display = "block";
+      const wrap = chartWrap.getBoundingClientRect();
+      tooltip.style.left = `${Math.min(e.clientX - wrap.left + 10, wrap.width - 95)}px`;
+      tooltip.style.top = `${Math.max(0, e.clientY - wrap.top - 40)}px`;
+    };
+    chart.style.touchAction = "pan-y";
+    chart.onpointermove = show; chart.onpointerdown = show;
+    chart.onpointerleave = () => { tooltip.style.display = "none"; };
+  }
+
+  /* ---------- details ---------- */
+  function renderDetails() {
+    const moon = lunarInfo(selected), evs = status === "ready" ? eventsFor(selected) : [];
+    selectedDateEl.textContent = longDate(selected);
+    phasePill.textContent = `${moon.icon} ${moon.name}`;
+    moonLarge.textContent = moon.icon; moonName.textContent = moon.name;
+    moonDesc.textContent = `About ${Math.round(moon.age)} days into the lunar cycle`;
+    if (evs.length) {
+      tideList.innerHTML = evs.map(ev => `
+        <div class="tide-item">
+          <div class="tide-label"><i class="dot ${ev.type === "Low" ? "low" : ""}"></i>${ev.type} tide</div>
+          <div class="tide-value">${timeFromMinutes(ev.minutes)} <small>${fmtHeight(ev.height)}</small></div>
+        </div>`).join("");
+    } else {
+      tideList.innerHTML = `<div class="tide-empty">${status === "loading" ? "Loading NOAA predictions…" : status === "error" ? "Tide times are unavailable until NOAA's data loads." : "NOAA has no predictions for this day."}</div>`;
+    }
+    renderChart(selected);
+    $("nextFull").textContent = findPhase(4); $("nextNew").textContent = findPhase(0);
+    $("todayRange").textContent = evs.length ? `${Math.min(...evs.map(e => e.height)).toFixed(1)}–${Math.max(...evs.map(e => e.height)).toFixed(1)} ft` : "—";
+  }
+
+  /* ---------- status line + loading ---------- */
+  function renderStatus() {
+    statusEl.className = "status";
+    if (status === "loading") statusEl.textContent = "Loading NOAA tide predictions…";
+    else if (status === "error") {
+      statusEl.className = "status err";
+      statusEl.innerHTML = "<span></span><button type=\"button\" id=\"retry\">Try again</button>";
+      statusEl.firstChild.textContent = `Couldn't load NOAA tide predictions: ${errorMsg}. No tide times are shown rather than guessing.`;
+      $("retry").addEventListener("click", loadView);
+    } else statusEl.textContent = usedFile ? `Showing NOAA predictions from a saved copy (${usedFile}).` : "";
+  }
+  function renderAll() { renderCalendar(); renderStatus(); renderDetails(); }
+  async function loadView() {
+    const id = ++reqId;
+    status = "loading"; renderAll();
+    try { await ensureMonth(view.getFullYear(), view.getMonth()); if (id !== reqId) return; status = "ready"; }
+    catch (e) { if (id !== reqId) return; status = "error"; errorMsg = e.message || "unknown error"; }
+    renderAll();
+  }
+  function goTo(y, m) {
+    view = new Date(y, m, 1);
+    const t = todayDate();
+    selected = (t.getFullYear() === y && t.getMonth() === m) ? t : new Date(y, m, 1);
+    loadView();
+  }
+  $("prev").addEventListener("click", () => goTo(view.getFullYear(), view.getMonth() - 1));
+  $("next").addEventListener("click", () => goTo(view.getFullYear(), view.getMonth() + 1));
+  $("today").addEventListener("click", () => { const t = todayDate(); goTo(t.getFullYear(), t.getMonth()); });
+  loadView();
 })();
 </script>
 </body>
